@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>布布知道错了QAQ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fce4ec; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #main-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #d81b60;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 0 20px;
+            min-height: 60px; /* 占位防止抖动 */
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap; 
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        #yes-btn {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <img id="bubu-img" src="bubu_1.jpg" alt="布布道歉">
+        
+        <h1 id="question-text">宝宝，原谅布布好不好？</h1>
+
+        <div class="btn-container">
+            <button id="yes-btn" onclick="forgiveMe()">原谅</button>
+            <button id="no-btn" onclick="dontForgive()">不原谅</button>
+        </div>
+    </div>
+
+    <script>
+        // 当前是第几步（从1开始算，1是开场）
+        let step = 1;
+
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const bubuImg = document.getElementById('bubu-img');
+        const questionText = document.getElementById('question-text');
+
+        // 报告大王：这是您钦定的文案流程
+        // 第1步已经在上面HTML里写了，这里从第2步开始配置
+        const logic = [
+            { img: "bubu_2.jpg", text: "真的不肯原谅布布吗？" },           // 点1次不原谅后
+            { img: "bubu_3.jpg", text: "布布知道错了，再给一次机会嘛..." },   // 点2次不原谅后
+            { img: "bubu_4.jpg", text: "一二，求你了，求你了" },            // 点3次不原谅后
+            { img: "bubu_5.jpg", text: "你真的不要布布了吗..." },            // 点4次不原谅后
+            { img: "bubu_6.jpg", text: "这下只有一个选项啦！(耍赖)" }         // 点5次不原谅后
+        ];
+
+        function dontForgive() {
+            // 如果还没到最后一步
+            if (step <= logic.length) {
+                // 获取下一步的数据
+                const nextState = logic[step - 1]; 
+                
+                // 换图和换字
+                bubuImg.src = nextState.img;
+                questionText.innerText = nextState.text;
+                
+                // 按钮变小/变大效果
+                noBtn.style.transform = `scale(${1 - step * 0.15})`; 
+                let currentSize = 18 + (step * 10); 
+                let currentPadding = 15 + (step * 5);
+                yesBtn.style.fontSize = `${currentSize}px`; 
+                yesBtn.style.padding = `${currentPadding}px ${currentPadding * 2}px`;
+
+                // 步数+1
+                step++;
+            }
+
+            // 如果到了第6步（耍赖图），把不原谅按钮藏起来
+            if (step > 5) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function forgiveMe() {
+            // 无论什么时候点原谅，都跳这张图
+            bubuImg.src = "bubu_happy.jpg";
+            
+            // 隐藏按钮
+            document.querySelector('.btn-container').style.display = 'none';
+            
+            // 最后的甜言蜜语
+            questionText.innerText = "耶！布布就知道你最好了！爱你！❤️";
+            questionText.style.fontSize = "30px";
+            document.body.style.backgroundColor = "#e8f5e9";
+        }
+    </script>
+</body>
+</html>
